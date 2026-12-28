@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o "*.zip" -x ".github/*"
+        run: |
+          unzip -o "*.zip" -x ".github/*"
+          sed -i 's/ThemeManager\./KeyboardTheme\./g' app/src/main/java/com/kzboard/ime/*.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
